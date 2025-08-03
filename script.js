@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (nextPageBtn) nextPageBtn.addEventListener('click', () => {
         if (currentPageIndex < totalPages - 1) showPage(currentPageIndex + 1);
     });
-    
+
     // Show the first page on load
     if (pages.length > 0) showPage(0);
 
@@ -72,24 +72,24 @@ document.addEventListener('DOMContentLoaded', function () {
     let touchStartY = 0;
     let touchEndX = 0;
     let touchEndY = 0;
-    
+
     // Navegación por gestos de deslizamiento
     document.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
         touchStartY = e.changedTouches[0].screenY;
     });
-    
+
     document.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
         touchEndY = e.changedTouches[0].screenY;
         handleSwipeGesture();
     });
-    
+
     function handleSwipeGesture() {
         const swipeThreshold = 80;
         const swipeDistanceX = touchEndX - touchStartX;
         const swipeDistanceY = touchEndY - touchStartY;
-        
+
         // Solo procesar si el movimiento horizontal es mayor que el vertical
         if (Math.abs(swipeDistanceX) > Math.abs(swipeDistanceY) && Math.abs(swipeDistanceX) > swipeThreshold) {
             if (swipeDistanceX > 0 && currentPageIndex > 0) {
@@ -111,7 +111,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const slider = document.getElementById(sliderId);
         const display = document.getElementById(displayId);
         if (slider && display) {
-            slider.addEventListener('input', () => { display.textContent = slider.value; });
+            slider.addEventListener('input', () => {
+                display.textContent = slider.value;
+                markUnsavedChanges();
+                updateProgress();
+            });
             display.textContent = slider.value;
         }
     }
@@ -120,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setupSliderDisplay('intensidadLuzAzul', 'intensidadLuzAzulValue');
     setupSliderDisplay('comidasRealizadas', 'comidasRealizadasValue');
     setupSliderDisplay('satisfaccionComida', 'satisfaccionComidaValue');
-    
+
     // Date and day of the week logic
     const fechaInput = document.getElementById('fecha');
     const diaSemanaInput = document.getElementById('diaSemana');
@@ -131,16 +135,20 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     function updateDiaSemana() {
         if (fechaInput.value && diaSemanaInput) {
-            const date = new Date(fechaInput.value + 'T00:00:00'); 
+            const date = new Date(fechaInput.value + 'T00:00:00');
             diaSemanaInput.value = dias[date.getDay()];
         } else if (diaSemanaInput) {
             diaSemanaInput.value = '';
         }
     }
-    
+
     // Set today's date and update day of the week on load and change
     if (fechaInput) {
-        fechaInput.addEventListener('change', updateDiaSemana);
+        fechaInput.addEventListener('change', () => {
+            updateDiaSemana();
+            markUnsavedChanges();
+            updateProgress();
+        });
         const today = new Date();
         const yyyy = today.getFullYear();
         const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -198,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const linkedInputId = checkbox.dataset.linkedInput;
         const linkedInput = document.getElementById(linkedInputId);
         handleLinkedInputs(checkbox, linkedInput);
-        
+
         // Mejorar área táctil para checkboxes en móviles
         const label = checkbox.closest('.checkbox-label-item');
         if (label) {
@@ -219,6 +227,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const storageKey = 'dailyFormData';
     const toastNotification = document.getElementById('toastNotification');
 
+    // Progress tracking elements
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const autoSaveStatus = document.getElementById('autoSaveStatus');
+
+    // Auto-save variables
+    let autoSaveTimer;
+    let hasUnsavedChanges = false;
+    let lastSaveTime = Date.now();
+
     /**
      * Displays a toast notification with a given message.
      * @param {string} message - The message to display.
@@ -228,6 +246,148 @@ document.addEventListener('DOMContentLoaded', function () {
         toastNotification.textContent = message;
         toastNotification.classList.add('show');
         setTimeout(() => { toastNotification.classList.remove('show'); }, duration);
+    }
+
+    /**
+     * Updates the progress bar based on completed form fields
+     */
+    function updateProgress() {
+        const allFields = form.querySelectorAll('input:not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea');
+        let totalFields = 0;
+        let completedFields = 0;
+
+        allFields.forEach(field => {
+            // Skip hidden or disabled fields
+            if (field.style.display === 'none' || field.disabled) return;
+
+            totalFields++;
+            let isCompleted = false;
+
+            if (field.type === 'checkbox' || field.type === 'radio') {
+                isCompleted = field.checked;
+            } else if (field.type === 'range') {
+                isCompleted = true; // Sliders always have a value
+            } else {
+                isCompleted = field.value.trim() !== '';
+            }
+
+            if (isCompleted) {
+                completedFields++;
+                // Add visual indicator for completed fields
+                if (field.type !== 'checkbox' && field.type !== 'radio') {
+                    field.classList.remove('field-empty', 'field-pending');
+                    field.classList.add('field-completed');
+                }
+            } else {
+                // Add visual indicator for empty fields
+                if (field.type !== 'checkbox' && field.type !== 'radio') {
+                    field.classList.remove('field-completed');
+                    field.classList.add('field-empty');
+                }
+            }
+        });
+
+        // Update progress bar
+        const progress = totalFields > 0 ? Math.round((completedFields / totalFields) * 100) : 0;
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${progress}% completado (${completedFields}/${totalFields} campos)`;
+
+        // Update checkbox visual indicators
+        document.querySelectorAll('.checkbox-label-item').forEach(label => {
+            const checkbox = label.querySelector('input[type="checkbox"]');
+            if (checkbox && checkbox.checked) {
+                label.classList.add('completed');
+            } else {
+                label.classList.remove('completed');
+            }
+        });
+
+        return progress;
+    }
+
+    /**
+     * Shows auto-save status with animation
+     */
+    function showAutoSaveStatus(status = 'saving') {
+        autoSaveStatus.className = `auto-save-status show ${status}`;
+
+        if (status === 'saving') {
+            autoSaveStatus.innerHTML = `
+                <svg class="save-icon" viewBox="0 0 24 24">
+                    <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+                </svg>
+                Guardando...
+            `;
+        } else if (status === 'saved') {
+            autoSaveStatus.innerHTML = `
+                <svg class="save-icon" viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                Guardado automático
+            `;
+
+            // Hide after 3 seconds
+            setTimeout(() => {
+                autoSaveStatus.classList.remove('show');
+            }, 3000);
+        }
+    }
+
+    /**
+     * Marks that there are unsaved changes
+     */
+    function markUnsavedChanges() {
+        hasUnsavedChanges = true;
+
+        // Clear existing timer
+        if (autoSaveTimer) {
+            clearTimeout(autoSaveTimer);
+        }
+
+        // Set new timer for auto-save (5 seconds after last change)
+        autoSaveTimer = setTimeout(() => {
+            if (hasUnsavedChanges) {
+                autoSaveForm();
+            }
+        }, 5000);
+    }
+
+    /**
+     * Auto-save form data
+     */
+    function autoSaveForm() {
+        if (!hasUnsavedChanges) return;
+
+        showAutoSaveStatus('saving');
+
+        // Use existing saveForm logic but without toast
+        const data = {};
+        Array.from(form.elements).forEach(element => {
+            const name = element.name;
+            if (!name || element.tagName === 'BUTTON') return;
+
+            if (element.type === 'checkbox') {
+                data[name] = element.checked;
+            } else if (element.type === 'radio') {
+                if (element.checked) {
+                    data[name] = element.value;
+                } else if (!(name in data)) {
+                    data[name] = '';
+                }
+            } else if (element.tagName === 'SELECT' && element.multiple) {
+                data[name] = Array.from(element.options).filter(o => o.selected).map(o => o.value);
+            } else {
+                data[name] = element.value;
+            }
+        });
+
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        hasUnsavedChanges = false;
+        lastSaveTime = Date.now();
+
+        setTimeout(() => {
+            showAutoSaveStatus('saved');
+        }, 500);
     }
 
     /**
@@ -257,7 +417,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
         localStorage.setItem(storageKey, JSON.stringify(data));
+        hasUnsavedChanges = false;
+        lastSaveTime = Date.now();
         showToast('¡Registro guardado localmente!');
+        updateProgress(); // Update progress after manual save
     }
 
     /**
@@ -273,7 +436,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (element.type === 'checkbox') {
                         element.checked = data[key];
                         // Trigger change event to update linked inputs' state
-                        element.dispatchEvent(new Event('change', { bubbles: true })); 
+                        element.dispatchEvent(new Event('change', { bubbles: true }));
                     } else if (element.nodeName === 'INPUT' && element.type === 'radio') {
                         document.querySelectorAll(`input[name="${key}"]`).forEach(radio => {
                             if (radio.value === data[key]) radio.checked = true;
@@ -300,13 +463,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
             updateDiaSemana(); // Update day of the week after loading date
+            updateProgress(); // Update progress after loading data
             showToast('¡Registro cargado desde guardado local!');
         } else {
             // Optional: do not show anything if it's the first load and no data exists
             // showToast('No hay datos guardados para cargar.', 2000); 
         }
+        updateProgress(); // Always update progress on load
     }
-    
+
     /**
      * Clears the form and removes saved data from local storage.
      */
@@ -315,36 +480,60 @@ document.addEventListener('DOMContentLoaded', function () {
         if (confirmation) {
             form.reset(); // Resets all form fields to their initial state
             localStorage.removeItem(storageKey); // Remove data from local storage
-            
+
             // Reset sliders to their default values and update their displays
             document.querySelectorAll('input[type="range"]').forEach(slider => {
                 slider.value = slider.defaultValue;
                 slider.dispatchEvent(new Event('input', { bubbles: true }));
             });
-            
+
             // Reset date input to today's date and update day of the week
             if (fechaInput) {
                 const today = new Date();
                 fechaInput.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
                 updateDiaSemana();
             }
-            
+
             // Uncheck all linked checkboxes and reset their linked inputs
             document.querySelectorAll('input[type="checkbox"][data-linked-input]').forEach(checkbox => {
                 checkbox.checked = false;
                 checkbox.dispatchEvent(new Event('change', { bubbles: true }));
             });
             showPage(0); // Go back to the first page
+            updateProgress(); // Update progress after clearing
             showToast('Formulario limpiado y datos borrados.');
         }
     }
 
     // Event listeners for form action buttons
-    if(saveDataBtn) saveDataBtn.addEventListener('click', saveForm);
-    if(loadDataBtn) loadDataBtn.addEventListener('click', loadForm);
-    if(clearDataBtn) clearDataBtn.addEventListener('click', clearForm);
-    
+    if (saveDataBtn) saveDataBtn.addEventListener('click', saveForm);
+    if (loadDataBtn) loadDataBtn.addEventListener('click', loadForm);
+    if (clearDataBtn) clearDataBtn.addEventListener('click', clearForm);
+
     loadForm(); // Load data on page load to pre-fill the form if data exists
+
+    // Set up event listeners for form changes to track progress and auto-save
+    form.addEventListener('input', (e) => {
+        markUnsavedChanges();
+        updateProgress();
+    });
+
+    form.addEventListener('change', (e) => {
+        markUnsavedChanges();
+        updateProgress();
+    });
+
+    // Initial progress update
+    setTimeout(() => {
+        updateProgress();
+    }, 100);
+
+    // Auto-save every 30 seconds if there are unsaved changes
+    setInterval(() => {
+        if (hasUnsavedChanges && (Date.now() - lastSaveTime) > 30000) {
+            autoSaveForm();
+        }
+    }, 30000);
 
     // PDF generation logic
     const previewPdfBtn = document.getElementById('previewPdf');
@@ -506,7 +695,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         { label: "Avanzar en la tesis", value: `${data.estudio_avanzar_tesis}${data.estudio_avanzar_tesis === 'No' ? ' (Días sin: ' + (data.estudio_avanzar_tesis_dias_sin || '0') + ')' : ''}` }
                     ]
                 },
-                 {
+                {
                     title: "Reflexiones acerca del día",
                     fields: [
                         { label: "Mis pensamientos", value: data.reflexionesDia || 'No especificado' }
@@ -516,7 +705,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Crear PDF
             const doc = new jsPDF();
-            
+
             // Título principal del documento
             doc.setFontSize(22);
             doc.text("Plantilla de Organización Diaria", 15, 20);
@@ -542,10 +731,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 doc.setFontSize(10);
                 doc.setFont(undefined, 'normal');
                 yPosition += 8;
-                
+
                 // Preparar datos para la tabla
                 const tableData = section.fields.map(field => [field.label, field.value]);
-                
+
                 // Generar la tabla
                 doc.autoTable({
                     startY: yPosition,
@@ -558,20 +747,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
                     margin: { left: 15, right: 15 },
                     // Hook para añadir un pie de página en cada página si la tabla se extiende
-                    didDrawPage: function(data) {
+                    didDrawPage: function (data) {
                         let footerY = doc.internal.pageSize.getHeight() - 10;
                         doc.setFontSize(8);
                         doc.text(`Página ${doc.internal.getNumberOfPages()}`, doc.internal.pageSize.getWidth() - 20, footerY);
                     }
                 });
-                
+
                 yPosition = doc.lastAutoTable.finalY + 10; // Actualizar la posición Y para la siguiente sección
             });
 
             // Acción final (preview o download)
             const fechaValue = document.getElementById('fecha').value;
             const nombreArchivo = `organizacion_diaria_${fechaValue || 'sin_fecha'}.pdf`;
-            
+
             if (action === 'preview') {
                 const pdfBlob = doc.output('blob');
                 const blobUrl = URL.createObjectURL(pdfBlob);
@@ -593,18 +782,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (previewPdfBtn) previewPdfBtn.addEventListener('click', () => generatePdf('preview'));
     if (downloadPdfBtn) downloadPdfBtn.addEventListener('click', () => generatePdf('download'));
-    
+
     if (closeModalButton) closeModalButton.addEventListener('click', () => {
         pdfPreviewModal.style.display = 'none';
         pdfPreviewFrame.src = 'about:blank'; // Limpiar el iframe
     });
+
     window.addEventListener('click', (event) => {
         if (event.target === pdfPreviewModal) {
             pdfPreviewModal.style.display = 'none';
-            pdfPreviewFrame.src = 'about:blank';
-        }
-    });
-});y = 'none';
             pdfPreviewFrame.src = 'about:blank';
         }
     });
