@@ -69,27 +69,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Mejoras para dispositivos táctiles
     let touchStartX = 0;
+    let touchStartY = 0;
     let touchEndX = 0;
+    let touchEndY = 0;
     
     // Navegación por gestos de deslizamiento
     document.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
     });
     
     document.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
         handleSwipeGesture();
     });
     
     function handleSwipeGesture() {
-        const swipeThreshold = 50;
-        const swipeDistance = touchEndX - touchStartX;
+        const swipeThreshold = 80;
+        const swipeDistanceX = touchEndX - touchStartX;
+        const swipeDistanceY = touchEndY - touchStartY;
         
-        if (Math.abs(swipeDistance) > swipeThreshold) {
-            if (swipeDistance > 0 && currentPageIndex > 0) {
+        // Solo procesar si el movimiento horizontal es mayor que el vertical
+        if (Math.abs(swipeDistanceX) > Math.abs(swipeDistanceY) && Math.abs(swipeDistanceX) > swipeThreshold) {
+            if (swipeDistanceX > 0 && currentPageIndex > 0) {
                 // Deslizar hacia la derecha - página anterior
                 showPage(currentPageIndex - 1);
-            } else if (swipeDistance < 0 && currentPageIndex < totalPages - 1) {
+            } else if (swipeDistanceX < 0 && currentPageIndex < totalPages - 1) {
                 // Deslizar hacia la izquierda - página siguiente
                 showPage(currentPageIndex + 1);
             }
@@ -167,10 +173,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     linkedInput.value = '0';
                     linkedInput.readOnly = true;
                 } else {
-                    linkedInput.value = ''; // Clear value when enabled
+                    if (!linkedInput.value) linkedInput.value = ''; // Clear value when enabled only if empty
                 }
             } else {
                 if (isDaysInput) {
+                    linkedInput.style.display = 'block'; // Mantener visible para inputs de días
                     linkedInput.readOnly = false; // Allow manual input if not done
                     // Do NOT hide or clear value for 'days without' inputs when unchecked
                     // User might want to manually enter days without doing the activity
@@ -195,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Mejorar área táctil para checkboxes en móviles
         const label = checkbox.closest('.checkbox-label-item');
         if (label) {
-            label.addEventListener('touchstart', (e) => {
+            label.addEventListener('click', (e) => {
                 if (e.target === checkbox) return; // Evitar doble activación
                 e.preventDefault();
                 checkbox.checked = !checkbox.checked;
@@ -279,6 +286,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         element.value = data[key];
                         // Trigger input event to update slider display values
                         element.dispatchEvent(new Event('input', { bubbles: true }));
+                        // Actualizar display manualmente por si acaso
+                        const displayId = element.id + 'Value';
+                        const display = document.getElementById(displayId);
+                        if (display) display.textContent = element.value;
                     } else if (element.tagName === 'SELECT' && element.multiple) {
                         if (Array.isArray(data[key])) {
                             Array.from(element.options).forEach(o => { o.selected = data[key].includes(o.value); });
@@ -590,6 +601,10 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('click', (event) => {
         if (event.target === pdfPreviewModal) {
             pdfPreviewModal.style.display = 'none';
+            pdfPreviewFrame.src = 'about:blank';
+        }
+    });
+});y = 'none';
             pdfPreviewFrame.src = 'about:blank';
         }
     });
