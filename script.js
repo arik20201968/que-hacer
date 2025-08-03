@@ -67,6 +67,35 @@ document.addEventListener('DOMContentLoaded', function () {
     // Show the first page on load
     if (pages.length > 0) showPage(0);
 
+    // Mejoras para dispositivos táctiles
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    // Navegación por gestos de deslizamiento
+    document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipeGesture();
+    });
+    
+    function handleSwipeGesture() {
+        const swipeThreshold = 50;
+        const swipeDistance = touchEndX - touchStartX;
+        
+        if (Math.abs(swipeDistance) > swipeThreshold) {
+            if (swipeDistance > 0 && currentPageIndex > 0) {
+                // Deslizar hacia la derecha - página anterior
+                showPage(currentPageIndex - 1);
+            } else if (swipeDistance < 0 && currentPageIndex < totalPages - 1) {
+                // Deslizar hacia la izquierda - página siguiente
+                showPage(currentPageIndex + 1);
+            }
+        }
+    }
+
     /**
      * Sets up a slider to display its current value next to its label.
      * @param {string} sliderId - The ID of the range input slider.
@@ -162,6 +191,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const linkedInputId = checkbox.dataset.linkedInput;
         const linkedInput = document.getElementById(linkedInputId);
         handleLinkedInputs(checkbox, linkedInput);
+        
+        // Mejorar área táctil para checkboxes en móviles
+        const label = checkbox.closest('.checkbox-label-item');
+        if (label) {
+            label.addEventListener('touchstart', (e) => {
+                if (e.target === checkbox) return; // Evitar doble activación
+                e.preventDefault();
+                checkbox.checked = !checkbox.checked;
+                checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
     });
 
     // Form handling and local storage
