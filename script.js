@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
             slider.addEventListener('input', () => {
                 display.textContent = slider.value;
                 markUnsavedChanges();
-                updateProgress();
+                updateFieldIndicators();
             });
             display.textContent = slider.value;
         }
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         fechaInput.addEventListener('change', () => {
             updateDiaSemana();
             markUnsavedChanges();
-            updateProgress();
+            updateFieldIndicators();
         });
         const today = new Date();
         const yyyy = today.getFullYear();
@@ -227,9 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const storageKey = 'dailyFormData';
     const toastNotification = document.getElementById('toastNotification');
 
-    // Progress tracking elements
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
+    // Auto-save status element
     const autoSaveStatus = document.getElementById('autoSaveStatus');
 
     // Auto-save variables
@@ -249,18 +247,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
-     * Updates the progress bar based on completed form fields
+     * Updates visual indicators for form fields
      */
-    function updateProgress() {
+    function updateFieldIndicators() {
         const allFields = form.querySelectorAll('input:not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea');
-        let totalFields = 0;
-        let completedFields = 0;
 
         allFields.forEach(field => {
             // Skip hidden or disabled fields
             if (field.style.display === 'none' || field.disabled) return;
 
-            totalFields++;
             let isCompleted = false;
 
             if (field.type === 'checkbox' || field.type === 'radio') {
@@ -272,7 +267,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (isCompleted) {
-                completedFields++;
                 // Add visual indicator for completed fields
                 if (field.type !== 'checkbox' && field.type !== 'radio') {
                     field.classList.remove('field-empty', 'field-pending');
@@ -287,11 +281,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Update progress bar
-        const progress = totalFields > 0 ? Math.round((completedFields / totalFields) * 100) : 0;
-        progressBar.style.width = `${progress}%`;
-        progressText.textContent = `${progress}% completado (${completedFields}/${totalFields} campos)`;
-
         // Update checkbox visual indicators
         document.querySelectorAll('.checkbox-label-item').forEach(label => {
             const checkbox = label.querySelector('input[type="checkbox"]');
@@ -301,8 +290,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 label.classList.remove('completed');
             }
         });
-
-        return progress;
     }
 
     /**
@@ -420,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hasUnsavedChanges = false;
         lastSaveTime = Date.now();
         showToast('¡Registro guardado localmente!');
-        updateProgress(); // Update progress after manual save
+        updateFieldIndicators(); // Update field indicators after manual save
     }
 
     /**
@@ -463,13 +450,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
             updateDiaSemana(); // Update day of the week after loading date
-            updateProgress(); // Update progress after loading data
+            updateFieldIndicators(); // Update field indicators after loading data
             showToast('¡Registro cargado desde guardado local!');
         } else {
             // Optional: do not show anything if it's the first load and no data exists
             // showToast('No hay datos guardados para cargar.', 2000); 
         }
-        updateProgress(); // Always update progress on load
+        updateFieldIndicators(); // Always update field indicators on load
     }
 
     /**
@@ -500,7 +487,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 checkbox.dispatchEvent(new Event('change', { bubbles: true }));
             });
             showPage(0); // Go back to the first page
-            updateProgress(); // Update progress after clearing
+            updateFieldIndicators(); // Update field indicators after clearing
             showToast('Formulario limpiado y datos borrados.');
         }
     }
@@ -515,17 +502,17 @@ document.addEventListener('DOMContentLoaded', function () {
     // Set up event listeners for form changes to track progress and auto-save
     form.addEventListener('input', (e) => {
         markUnsavedChanges();
-        updateProgress();
+        updateFieldIndicators();
     });
 
     form.addEventListener('change', (e) => {
         markUnsavedChanges();
-        updateProgress();
+        updateFieldIndicators();
     });
 
-    // Initial progress update
+    // Initial field indicators update
     setTimeout(() => {
-        updateProgress();
+        updateFieldIndicators();
     }, 100);
 
     // Auto-save every 30 seconds if there are unsaved changes
@@ -642,7 +629,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 {
                     title: "Área Descanso",
                     fields: [
-                        { label: "Horas dormidas", value: `${data.horasDormidasValor || '0'} ${data.horasDormidasUnidad || 'horas'}` },
+                        { label: "Horas dormidas", value: `${data.horasDormidasValor || '0'} horas` },
                         { label: "Calidad de sueño", value: `${data.calidadSueno || 'N/A'}/5` },
                         { label: "Intensidad de luz azul", value: `${data.intensidadLuzAzul || 'N/A'}/10` },
                         { label: "Desvelo noche anterior", value: data.desvelo || 'No' } // Default for radio group

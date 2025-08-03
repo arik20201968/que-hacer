@@ -27,21 +27,15 @@
             </button>
         </header>
 
-        <!-- Barra de progreso -->
-        <div class="progress-container">
-            <div class="progress-info">
-                <span id="progressText">0% completado</span>
-                <span id="autoSaveStatus" class="auto-save-status">
-                    <svg class="save-icon" viewBox="0 0 24 24">
-                        <path
-                            d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
-                    </svg>
-                    Guardado automático
-                </span>
-            </div>
-            <div class="progress-bar-container">
-                <div id="progressBar" class="progress-bar"></div>
-            </div>
+        <!-- Auto-save status (solo el indicador) -->
+        <div class="auto-save-container">
+            <span id="autoSaveStatus" class="auto-save-status">
+                <svg class="save-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                </svg>
+                Guardado automático
+            </span>
         </div>
 
         <form id="dailyForm">
@@ -93,14 +87,8 @@
                 <h3 class="section-title">Área Descanso</h3>
                 <div class="form-group">
                     <label for="horasDormidasValor">Horas dormidas:</label>
-                    <div class="input-group">
-                        <input type="number" id="horasDormidasValor" name="horasDormidasValor" placeholder="Ej: 8"
-                            min="0" step="0.5">
-                        <select id="horasDormidasUnidad" name="horasDormidasUnidad">
-                            <option value="horas">horas</option>
-                            <option value="minutos">minutos</option>
-                        </select>
-                    </div>
+                    <input type="number" id="horasDormidasValor" name="horasDormidasValor" placeholder="Ej: 8"
+                        min="0" step="0.5" class="small-numeric-input">
                 </div>
                 <div class="form-group slider-container">
                     <label for="calidadSueno">Calidad de sueño: <span id="calidadSuenoValue"
@@ -197,19 +185,19 @@
 
                         <label class="checkbox-label-item">
                             <input type="checkbox" name="tipo_cafe" id="tipo_cafe_cb" data-linked-input="cantidad_cafe">
-                            Tomar café
+                            Tomar café (tazas)
                         </label>
                         <label for="cantidad_cafe" style="display: none;"></label>
-                        <input type="number" id="cantidad_cafe" name="cantidad_cafe" placeholder="Tazas de café" min="0"
+                        <input type="number" id="cantidad_cafe" name="cantidad_cafe" placeholder="Ej: 2" min="0"
                             class="linked-input" data-linked-checkbox="tipo_cafe_cb">
 
                         <label class="checkbox-label-item">
                             <input type="checkbox" name="tipo_bebidas_energeticas" id="tipo_bebidas_energeticas_cb"
-                                data-linked-input="cantidad_bebidas_energeticas"> Tomar bebidas energéticas
+                                data-linked-input="cantidad_bebidas_energeticas"> Tomar bebidas energéticas (latas)
                         </label>
                         <label for="cantidad_bebidas_energeticas" style="display: none;"></label>
                         <input type="number" id="cantidad_bebidas_energeticas" name="cantidad_bebidas_energeticas"
-                            placeholder="Cantidad energéticas" min="0" class="linked-input"
+                            placeholder="Ej: 1" min="0" class="linked-input"
                             data-linked-checkbox="tipo_bebidas_energeticas_cb">
                     </div>
                 </div>
@@ -222,11 +210,11 @@
                 <div class="form-group checkbox-group">
                     <label class="checkbox-label-item">
                         <input type="checkbox" name="consumo_refresco" id="consumo_refresco_cb"
-                            data-linked-input="cantidad_refresco"> Tomar refresco
+                            data-linked-input="cantidad_refresco"> Tomar refresco (vasos)
                     </label>
                     <label for="cantidad_refresco" style="display: none;"></label>
                     <input type="number" id="cantidad_refresco" name="cantidad_refresco"
-                        placeholder="Vasos/Latas de refresco" min="0" class="linked-input"
+                        placeholder="Ej: 3" min="0" class="linked-input"
                         data-linked-checkbox="consumo_refresco_cb">
                 </div>
 
@@ -238,7 +226,7 @@
                                 data-linked-input="cantidad_pan"> Comer pan (dulce/salado)
                         </label>
                         <label for="cantidad_pan" style="display: none;"></label>
-                        <input type="number" id="cantidad_pan" name="cantidad_pan" placeholder="Piezas de pan" min="0"
+                        <input type="number" id="cantidad_pan" name="cantidad_pan" placeholder="Ej: 2" min="0"
                             class="linked-input" data-linked-checkbox="consumo_pan_cb">
 
                         <label class="checkbox-label-item">
@@ -247,7 +235,7 @@
                         </label>
                         <label for="cantidad_salado" style="display: none;"></label>
                         <input type="number" id="cantidad_salado" name="cantidad_salado"
-                            placeholder="Porciones snack salado" min="0" class="linked-input"
+                            placeholder="Ej: 1" min="0" class="linked-input"
                             data-linked-checkbox="consumo_salado_cb">
 
                         <label class="checkbox-label-item">
@@ -256,7 +244,7 @@
                         </label>
                         <label for="cantidad_dulce" style="display: none;"></label>
                         <input type="number" id="cantidad_dulce" name="cantidad_dulce"
-                            placeholder="Porciones snack dulce" min="0" class="linked-input"
+                            placeholder="Ej: 1" min="0" class="linked-input"
                             data-linked-checkbox="consumo_dulce_cb">
                     </div>
                 </div>
@@ -276,7 +264,7 @@
                     <label for="dias_consecutivos_azucar">Días consecutivos comiendo azúcar (refrescos, dulces, pan
                         dulce):</label>
                     <input type="number" id="dias_consecutivos_azucar" name="dias_consecutivos_azucar"
-                        placeholder="Ej: 3" min="0">
+                        placeholder="Ej: 3" min="0" class="small-numeric-input">
                 </div>
             </div>
 

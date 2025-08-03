@@ -70,26 +70,12 @@ header {
     border-bottom: 1px solid var(--input-border);
 }
 
-/* Barra de progreso */
-.progress-container {
+/* Auto-save container (simplificado) */
+.auto-save-container {
     margin-bottom: 20px;
-    padding: 16px;
-    background-color: rgba(0, 123, 255, 0.05);
-    border-radius: 8px;
-    border: 1px solid rgba(0, 123, 255, 0.1);
-}
-
-.progress-info {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 14px;
-}
-
-#progressText {
-    font-weight: 600;
-    color: var(--primary-color);
+    justify-content: flex-end;
+    padding: 8px 0;
 }
 
 .auto-save-status {
@@ -120,20 +106,10 @@ header {
     fill: currentColor;
 }
 
-.progress-bar-container {
-    width: 100%;
-    height: 8px;
-    background-color: var(--input-border);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
-    border-radius: 4px;
-    transition: width 0.5s ease;
-    width: 0%;
+/* Clase para campos numéricos pequeños */
+.small-numeric-input {
+    width: 120px !important;
+    max-width: 120px;
 }
 
 h1 {
@@ -238,8 +214,17 @@ label {
 }
 .linked-input {
     margin-left: 30px;
-    width: calc(100% - 30px);
     margin-bottom: 10px;
+}
+
+.linked-input[type="number"] {
+    width: 120px; /* Campos numéricos más pequeños */
+    max-width: 120px;
+}
+
+.linked-input[type="textarea"], 
+.linked-input:not([type="number"]) {
+    width: calc(100% - 30px); /* Otros campos mantienen el ancho completo */
 }
 .linked-input[disabled] {
     opacity: 0.5;
@@ -653,8 +638,17 @@ button svg:not(.spinner-svg) { /* Evita aplicar a spinner */
     
     .linked-input {
         margin-left: 0;
-        width: 100%;
         margin-top: 8px;
+    }
+    
+    .linked-input[type="number"] {
+        width: 100px; /* Más pequeños en móvil */
+        max-width: 100px;
+    }
+    
+    .linked-input[type="textarea"], 
+    .linked-input:not([type="number"]) {
+        width: 100%; /* Otros campos ocupan todo el ancho en móvil */
     }
     
     .modal-content {
@@ -826,8 +820,13 @@ button svg:not(.spinner-svg) { /* Evita aplicar a spinner */
         font-size: 11px;
     }
     
-    .progress-container {
-        padding: 12px;
+    .auto-save-container {
         margin-bottom: 16px;
+        justify-content: center;
+    }
+    
+    .small-numeric-input {
+        width: 100px !important;
+        max-width: 100px;
     }
 }
