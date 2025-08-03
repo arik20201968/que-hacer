@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de Organización Diaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Plantilla de Organización Diaria</h1>
+            <button id="themeSwitcher" class="theme-switcher" aria-label="Cambiar tema">
+                <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3zm0-7c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1V3c0-.55-.45-1-1-1zm0 18c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1zm-8-9c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1H4zm14 0c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1h-2zM6.34 6.34c-.39-.39-1.02-.39-1.41 0s-.39 1.02 0 1.41l1.41 1.41c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L6.34 6.34zm11.32 11.32c-.39-.39-1.02-.39-1.41 0s-.39 1.02 0 1.41l1.41 1.41c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41l-1.41-1.41zm-1.41-11.32c.39-.39.39-1.02 0-1.41s-1.02-.39-1.41 0l-1.41 1.41c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.41-1.41zm-11.32 11.32c.39-.39.39-1.02 0-1.41s-1.02-.39-1.41 0l-1.41 1.41c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.41-1.41z"/></svg>
+                <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z"/></svg>
+            </button>
+        </header>
+
+        <form id="dailyForm">
+            <!-- Page 1: Info General y Prioridades -->
+            <div class="page active" id="page1">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="(espacio para escribir)">
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" name="fecha">
+                </div>
+
+                <div class="form-group">
+                    <label for="diaSemana">Día de la semana:</label>
+                    <input type="text" id="diaSemana" name="diaSemana" placeholder="(digitalizado. lunes, martes...etc)" readonly>
+                </div>
+
+                <h3 class="section-title">Prioridades del Día</h3>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_perros" id="prioridad_perros"> Recoger desechos de los perros.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_trastes" id="prioridad_trastes"> Lavar los trastes del día.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_barrer" id="prioridad_barrer"> Barrer</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_cama" id="prioridad_cama"> Levantar cama.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_dientes" id="prioridad_dientes"> Lavarse los dientes</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_agua" id="prioridad_agua"> Beber suficiente agua.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_ejercicio" id="prioridad_ejercicio"> Hacer ejercicio.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_mascotas_cepillar" id="prioridad_mascotas_cepillar"> Cepillar mascotas.</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_aprender" id="prioridad_aprender"> Aprender algo nuevo</label>
+                    <label class="checkbox-label-item"><input type="checkbox" name="prioridad_tesis" id="prioridad_tesis"> Avanzar en la tesis.</label>
+                </div>
+            </div>
+
+            <!-- Page 2: Área Descanso e Higiene Personal -->
+            <div class="page" id="page2">
+                <h3 class="section-title">Área Descanso</h3>
+                <div class="form-group">
+                    <label for="horasDormidasValor">Horas dormidas:</label>
+                    <div class="input-group">
+                        <input type="number" id="horasDormidasValor" name="horasDormidasValor" placeholder="Ej: 8" min="0" step="0.5">
+                        <select id="horasDormidasUnidad" name="horasDormidasUnidad">
+                            <option value="horas">horas</option>
+                            <option value="minutos">minutos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group slider-container">
+                     <label for="calidadSueno">Calidad de sueño: <span id="calidadSuenoValue" class="slider-value">3</span>/5</label>
+                    <input type="range" id="calidadSueno" name="calidadSueno" min="1" max="5" value="3" step="1">
+                </div>
+                <div class="form-group slider-container">
+                    <label for="intensidadLuzAzul">Intensidad de luz azul recibida en la noche: <span id="intensidadLuzAzulValue" class="slider-value">5</span>/10</label>
+                    <input type="range" id="intensidadLuzAzul" name="intensidadLuzAzul" min="1" max="10" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Desvelo noche anterior:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="desvelo" value="si"> Sí</label>
+                        <label><input type="radio" name="desvelo" value="no" checked> No</label>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Higiene Personal</h3>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="higiene_lavar_dientes" id="higiene_lavar_dientes_cb" data-linked-input="higiene_lavar_dientes_dias_sin"> Lavarse los dientes.
+                    </label>
+                    <label for="higiene_lavar_dientes_dias_sin" style="display:none;"></label>
+                    <input type="number" id="higiene_lavar_dientes_dias_sin" name="higiene_lavar_dientes_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="higiene_lavar_dientes_cb">
+                </div>
+                 <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="higiene_peinarse" id="higiene_peinarse_cb" data-linked-input="higiene_peinarse_dias_sin"> Peinarse.
+                    </label>
+                    <label for="higiene_peinarse_dias_sin" style="display:none;"></label>
+                    <input type="number" id="higiene_peinarse_dias_sin" name="higiene_peinarse_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="higiene_peinarse_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="higiene_rasurarse" id="higiene_rasurarse_cb" data-linked-input="higiene_rasurarse_dias_sin"> Rasurarse.
+                    </label>
+                    <label for="higiene_rasurarse_dias_sin" style="display:none;"></label>
+                    <input type="number" id="higiene_rasurarse_dias_sin" name="higiene_rasurarse_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="higiene_rasurarse_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="higiene_lavarse_cara_cuerpo" id="higiene_lavarse_cara_cuerpo_cb" data-linked-input="higiene_lavarse_cara_cuerpo_dias_sin"> Lavarse (cara/cuerpo rápido).
+                    </label>
+                    <label for="higiene_lavarse_cara_cuerpo_dias_sin" style="display:none;"></label>
+                    <input type="number" id="higiene_lavarse_cara_cuerpo_dias_sin" name="higiene_lavarse_cara_cuerpo_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="higiene_lavarse_cara_cuerpo_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="higiene_banarse" id="higiene_banarse_cb" data-linked-input="higiene_banarse_dias_sin"> Bañarse.
+                    </label>
+                    <label for="higiene_banarse_dias_sin" style="display:none;"></label>
+                    <input type="number" id="higiene_banarse_dias_sin" name="higiene_banarse_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="higiene_banarse_cb">
+                </div>
+            </div>
+            
+            <!-- Page 3: Alimentación -->
+            <div class="page" id="page3">
+                <h3 class="section-title">Alimentación</h3>
+                <div class="form-group slider-container">
+                    <label for="comidasRealizadas">Comidas realizadas (principales): <span id="comidasRealizadasValue" class="slider-value">2</span>/3</label>
+                    <input type="range" id="comidasRealizadas" name="comidasRealizadas" min="0" max="3" value="2">
+                </div>
+                <div class="form-group slider-container">
+                    <label for="satisfaccionComida">Satisfacción general con la comida: <span id="satisfaccionComidaValue" class="slider-value">5</span>/10</label>
+                    <input type="range" id="satisfaccionComida" name="satisfaccionComida" min="1" max="10" value="5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipos de comida/bebida consumidos:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label-item"><input type="checkbox" name="tipo_comida_ordinaria" id="tipo_comida_ordinaria_cb"> Comida ordinaria</label>
+                        <label class="checkbox-label-item"><input type="checkbox" name="tipo_comida_especial" id="tipo_comida_especial_cb"> Comida especial (fuera de casa, antojo)</label>
+                        
+                        <label class="checkbox-label-item">
+                            <input type="checkbox" name="tipo_cafe" id="tipo_cafe_cb" data-linked-input="cantidad_cafe"> Tomar café
+                        </label>
+                        <label for="cantidad_cafe" style="display: none;"></label>
+                        <input type="number" id="cantidad_cafe" name="cantidad_cafe" placeholder="Tazas de café" min="0" class="linked-input" data-linked-checkbox="tipo_cafe_cb">
+                        
+                        <label class="checkbox-label-item">
+                            <input type="checkbox" name="tipo_bebidas_energeticas" id="tipo_bebidas_energeticas_cb" data-linked-input="cantidad_bebidas_energeticas"> Tomar bebidas energéticas
+                        </label>
+                        <label for="cantidad_bebidas_energeticas" style="display: none;"></label>
+                        <input type="number" id="cantidad_bebidas_energeticas" name="cantidad_bebidas_energeticas" placeholder="Cantidad energéticas" min="0" class="linked-input" data-linked-checkbox="tipo_bebidas_energeticas_cb">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="horaBebidaEnergetica">Hora de la bebida energetica:</label>
+                    <input type="time" id="horaBebidaEnergetica" name="horaBebidaEnergetica">
+                </div>
+
+                <div class="form-group checkbox-group">
+                     <label class="checkbox-label-item">
+                        <input type="checkbox" name="consumo_refresco" id="consumo_refresco_cb" data-linked-input="cantidad_refresco"> Tomar refresco
+                     </label>
+                     <label for="cantidad_refresco" style="display: none;"></label>
+                     <input type="number" id="cantidad_refresco" name="cantidad_refresco" placeholder="Vasos/Latas de refresco" min="0" class="linked-input" data-linked-checkbox="consumo_refresco_cb">
+                </div>
+                
+                <div class="form-group">
+                     <label>Snacks / Antojos:</label>
+                     <div class="checkbox-group">
+                        <label class="checkbox-label-item">
+                            <input type="checkbox" name="consumo_pan" id="consumo_pan_cb" data-linked-input="cantidad_pan"> Comer pan (dulce/salado)
+                        </label>
+                        <label for="cantidad_pan" style="display: none;"></label>
+                        <input type="number" id="cantidad_pan" name="cantidad_pan" placeholder="Piezas de pan" min="0" class="linked-input" data-linked-checkbox="consumo_pan_cb">
+                        
+                        <label class="checkbox-label-item">
+                            <input type="checkbox" name="consumo_salado" id="consumo_salado_cb" data-linked-input="cantidad_salado"> Snack Salado (papas, etc.)
+                        </label>
+                        <label for="cantidad_salado" style="display: none;"></label>
+                        <input type="number" id="cantidad_salado" name="cantidad_salado" placeholder="Porciones snack salado" min="0" class="linked-input" data-linked-checkbox="consumo_salado_cb">
+                        
+                        <label class="checkbox-label-item">
+                            <input type="checkbox" name="consumo_dulce" id="consumo_dulce_cb" data-linked-input="cantidad_dulce"> Snack Dulce (chocolates, golosinas)
+                        </label>
+                        <label for="cantidad_dulce" style="display: none;"></label>
+                        <input type="number" id="cantidad_dulce" name="cantidad_dulce" placeholder="Porciones snack dulce" min="0" class="linked-input" data-linked-checkbox="consumo_dulce_cb">
+                     </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                     <label class="checkbox-label-item">
+                        <input type="checkbox" name="consumo_carbohidratos_extra" id="consumo_carbohidratos_extra_cb" data-linked-input="tipo_carbohidratos_extra"> Comer carbohidratos refinados extra (pasta, arroz blanco en exceso, etc.)
+                     </label>
+                     <label for="tipo_carbohidratos_extra" style="display:none;"></label>
+                     <textarea id="tipo_carbohidratos_extra" name="tipo_carbohidratos_extra" placeholder="Especificar tipo y cantidad aproximada" class="linked-input" data-linked-checkbox="consumo_carbohidratos_extra_cb"></textarea>
+                </div>
+                 <div class="form-group">
+                    <label for="dias_consecutivos_azucar">Días consecutivos comiendo azúcar (refrescos, dulces, pan dulce):</label>
+                    <input type="number" id="dias_consecutivos_azucar" name="dias_consecutivos_azucar" placeholder="Ej: 3" min="0">
+                </div>
+            </div>
+
+            <!-- Page 4: Qué hacer general y Estudio -->
+            <div class="page" id="page4">
+                <h3 class="section-title">Qué hacer general (Labores del hogar)</h3>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_lavar_ropa" id="labores_lavar_ropa_cb" data-linked-input="labores_lavar_ropa_dias_sin"> Lavar ropa.
+                    </label>
+                    <label for="labores_lavar_ropa_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_lavar_ropa_dias_sin" name="labores_lavar_ropa_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_lavar_ropa_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_lavar_pisos" id="labores_lavar_pisos_cb" data-linked-input="labores_lavar_pisos_dias_sin"> Lavar pisos.
+                    </label>
+                    <label for="labores_lavar_pisos_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_lavar_pisos_dias_sin" name="labores_lavar_pisos_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_lavar_pisos_cb">
+                </div>
+                 <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_lavar_patios" id="labores_lavar_patios_cb" data-linked-input="labores_lavar_patios_dias_sin"> Lavar patios.
+                    </label>
+                    <label for="labores_lavar_patios_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_lavar_patios_dias_sin" name="labores_lavar_patios_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_lavar_patios_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_escombrar_cuarto" id="labores_escombrar_cuarto_cb" data-linked-input="labores_escombrar_cuarto_dias_sin"> Escombrar cuarto.
+                    </label>
+                    <label for="labores_escombrar_cuarto_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_escombrar_cuarto_dias_sin" name="labores_escombrar_cuarto_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_escombrar_cuarto_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_lavar_bano" id="labores_lavar_bano_cb" data-linked-input="labores_lavar_bano_dias_sin"> Lavar el baño.
+                    </label>
+                    <label for="labores_lavar_bano_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_lavar_bano_dias_sin" name="labores_lavar_bano_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_lavar_bano_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_tirar_basura" id="labores_tirar_basura_cb" data-linked-input="labores_tirar_basura_dias_sin"> Tirar la basura.
+                    </label>
+                    <label for="labores_tirar_basura_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_tirar_basura_dias_sin" name="labores_tirar_basura_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_tirar_basura_cb">
+                </div>
+                 <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_escombrar_escritorio" id="labores_escombrar_escritorio_cb" data-linked-input="labores_escombrar_escritorio_dias_sin"> Escombrar escritorio.
+                    </label>
+                    <label for="labores_escombrar_escritorio_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_escombrar_escritorio_dias_sin" name="labores_escombrar_escritorio_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_escombrar_escritorio_cb">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="labores_cepillar_pelo_mascotas" id="labores_cepillar_pelo_mascotas_cb" data-linked-input="labores_cepillar_pelo_mascotas_dias_sin"> Cepillar pelo de mascotas.
+                    </label>
+                    <label for="labores_cepillar_pelo_mascotas_dias_sin" style="display:none;"></label>
+                    <input type="number" id="labores_cepillar_pelo_mascotas_dias_sin" name="labores_cepillar_pelo_mascotas_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="labores_cepillar_pelo_mascotas_cb">
+                </div>
+                
+                <h3 class="section-title">Estudio</h3>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label-item">
+                        <input type="checkbox" name="estudio_avanzar_tesis" id="estudio_avanzar_tesis_cb" data-linked-input="estudio_avanzar_tesis_dias_sin"> Avanzar en la tesis.
+                    </label>
+                    <label for="estudio_avanzar_tesis_dias_sin" style="display:none;"></label>
+                    <input type="number" id="estudio_avanzar_tesis_dias_sin" name="estudio_avanzar_tesis_dias_sin" placeholder="Días sin hacerlo" min="0" class="linked-input" data-linked-checkbox="estudio_avanzar_tesis_cb">
+                </div>
+            </div>
+
+            <!-- Page 5: Reflexiones y Acciones -->
+            <div class="page" id="page5">
+                <h3 class="section-title">Reflexiones acerca del día</h3>
+                <div class="form-group">
+                    <textarea id="reflexionesDia" name="reflexionesDia" placeholder="(Cuadro de diálogo para escribir tus pensamientos)"></textarea>
+                </div>
+
+                <h3 class="section-title">Acciones</h3>
+                 <div class="button-group action-buttons">
+                    <button type="button" id="saveData">
+                        <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+                        Guardar Registro
+                    </button>
+                    <button type="button" id="loadData" class="success">
+                        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                        Cargar Registro
+                    </button>
+                    <button type="button" id="previewPdf">
+                        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                        Previsualizar PDF
+                    </button>
+                    <button type="button" id="downloadPdf">
+                        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                        Descargar PDF
+                    </button>
+                     <button type="button" id="clearData" class="danger">
+                        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        Limpiar Formulario
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="button-group nav-buttons">
+                <button type="button" id="prevPage" class="secondary" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    Anterior
+                </button>
+                <button type="button" id="nextPage" class="secondary">
+                    Siguiente
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
+            <div id="paginationInfo" class="pagination-info">Página 1 de 5</div>
+
+        </form>
+    </div> <!-- /.container -->
+
+    <div id="pdfPreviewModal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModalButton">×</span>
+            <iframe id="pdfPreviewFrame" title="Vista Previa del PDF"></iframe>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
